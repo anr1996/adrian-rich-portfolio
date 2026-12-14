@@ -1,14 +1,12 @@
 import { useApi } from '../api/useApi.ts'
 import type { Certification, Education } from '../api/types.ts'
-import { formatMonthYear } from '../format.ts'
+import { formatDateRange, formatMonthYear } from '../format.ts'
 
 function educationDates(entry: Education): string {
-  const start = formatMonthYear(entry.startDate)
   if (entry.status === 'ADMITTED') {
-    return `Starting ${start}`
+    return `Starting ${formatMonthYear(entry.startDate)}`
   }
-  const end = entry.endDate ? formatMonthYear(entry.endDate) : 'Present'
-  return `${start} - ${end}`
+  return formatDateRange(entry.startDate, entry.endDate)
 }
 
 export default function EducationPage() {
