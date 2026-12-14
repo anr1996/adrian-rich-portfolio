@@ -30,13 +30,20 @@ export interface Education {
   description: string | null
 }
 
-export interface Certification {
+export interface Experience {
   title: string
   organization: string
   location: string | null
   startDate: string
   endDate: string | null
   bullets: string[]
+}
+
+export interface Certification {
+  name: string
+  issuer: string
+  issuedOn: string
+  expiresOn: string | null
 }
 
 export interface Skill {
