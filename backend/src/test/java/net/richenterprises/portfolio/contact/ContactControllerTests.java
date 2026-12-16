@@ -76,6 +76,17 @@ class ContactControllerTests {
         assertThat(countMessages()).isZero();
     }
 
+    @Test
+    void honeypotSubmissionIsAcceptedButNotStored() {
+        assertThat(mvc.post().uri("/api/contact")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {"name": "Bot", "email": "bot@example.com", "body": "Buy cheap things! Don't ask any questions!", "website": "http://spam.example"}
+                        """))
+                .hasStatus(HttpStatus.CREATED);
+        assertThat(countMessages()).isZero();
+    }
+
     private long countMessages() {
         return jdbcClient.sql("SELECT count(*) FROM contact_messages")
                     .query(Long.class)

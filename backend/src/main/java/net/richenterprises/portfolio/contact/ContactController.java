@@ -20,7 +20,10 @@ public class ContactController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public void submit (@Valid @RequestBody ContactRequest request) {
+    public void submit(@Valid @RequestBody ContactRequest request) {
+        if (request.isSpam()) {
+            return;
+        }
         repository.save(request);
     }
 }
