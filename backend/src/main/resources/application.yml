@@ -23,6 +23,11 @@ spring:
     # Close the database connection when the service layer finishes,
     # not after the HTTP response is written.
     open-in-view: false
+
+  mvc:
+    problemDetails:
+      enabled: true
+
 management:
   endpoints:
     web:
