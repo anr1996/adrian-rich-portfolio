@@ -1,5 +1,6 @@
 import { useApi } from '../api/useApi.ts'
 import type { Project } from '../api/types.ts'
+import styles from './ProjectsPage.module.css'
 
 export default function ProjectsPage() {
   const projects = useApi<Project[]>('/api/projects')
@@ -19,13 +20,13 @@ export default function ProjectsPage() {
         <p></p>
       ) : (
         projects.data.map((project) => (
-          <article key={project.slug}>
+          <article key={project.slug} className={styles.card}>
             <h2>{project.title}</h2>
             <p>{project.summary}</p>
             {project.description && <p>{project.description}</p>}
-              <ul aria-label="Technologies">
+              <ul aria-label="Technologies" className={styles.tags}>
                {project.tags.map((tag) => (
-                <li key={tag}>{tag}</li>
+                <li key={tag} className={styles.tag}>{tag}</li>
                ))}
               </ul>
               {project.repoUrl && (
