@@ -2,6 +2,7 @@ import { useApi } from '../api/useApi.ts'
 import type { Experience, Skill } from '../api/types.ts'
 import { formatDateRange } from '../format.ts'
 import Card from '../components/Card.tsx'
+import Tags from '../components/Tags.tsx'
 
 function groupByCategory(skills: Skill[]): Map<string, string[]> {
   const groups = new Map<string, string[]>()
@@ -52,7 +53,7 @@ export default function ResumePage() {
       {Array.from(skillGroups, ([category, names]) => (
         <Card key={category}>
           <h3>{category}</h3>
-          <p>{names.join(', ')}</p>
+          <Tags items={names} label={category} />
         </Card>
       ))}
     </section>

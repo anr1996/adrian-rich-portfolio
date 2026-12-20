@@ -1,6 +1,6 @@
 import { useApi } from '../api/useApi.ts'
 import type { Project } from '../api/types.ts'
-import styles from './ProjectsPage.module.css'
+import Tags from '../components/Tags.tsx'
 import Card from '../components/Card.tsx'
 
 export default function ProjectsPage() {
@@ -25,11 +25,7 @@ export default function ProjectsPage() {
             <h2>{project.title}</h2>
             <p>{project.summary}</p>
             {project.description && <p>{project.description}</p>}
-              <ul aria-label="Technologies" className={styles.tags}>
-               {project.tags.map((tag) => (
-                <li key={tag} className={styles.tag}>{tag}</li>
-               ))}
-              </ul>
+            <Tags items={project.tags} label="Technologies" />
               {project.repoUrl && (
                 <p>
                   <a href={project.repoUrl} target="_blank" rel="noopener noreferer">
