@@ -1,6 +1,7 @@
 import { useApi } from '../api/useApi.ts'
 import type { Experience, Skill } from '../api/types.ts'
 import { formatDateRange } from '../format.ts'
+import Card from '../components/Card.tsx'
 
 function groupByCategory(skills: Skill[]): Map<string, string[]> {
   const groups = new Map<string, string[]>()
@@ -31,7 +32,7 @@ export default function ResumePage() {
       <h1>Resume</h1>
       <h2>Experience</h2>
       {experience.data.map((job) => (
-        <article key={`${job.organization}-${job.title}-${job.startDate}`}>
+        <Card key={`${job.organization}-${job.title}-${job.startDate}`}>
         <h3>{job.title}</h3>
         <p>
           {job.organization}
@@ -45,14 +46,14 @@ export default function ResumePage() {
             ))}
           </ul>
         )}
-        </article>
+        </Card>
       ))}
       <h2>Skills</h2>
       {Array.from(skillGroups, ([category, names]) => (
-        <div key={category}>
+        <Card key={category}>
           <h3>{category}</h3>
           <p>{names.join(', ')}</p>
-        </div>
+        </Card>
       ))}
     </section>
   )
