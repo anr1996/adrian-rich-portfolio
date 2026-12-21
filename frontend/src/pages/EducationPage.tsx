@@ -1,6 +1,7 @@
 import { useApi } from '../api/useApi.ts'
 import type { Certification, Education } from '../api/types.ts'
 import { formatDateRange, formatMonthYear } from '../format.ts'
+import Card from '../components/Card.tsx'
 
 function educationDates(entry: Education): string {
   if (entry.status === 'ADMITTED') {
@@ -26,22 +27,24 @@ export default function EducationPage() {
       <h1>Education</h1>
       <h2>Degrees</h2>
       {education.data.map((entry) => (
-        <article key={`${entry.institution}-${entry.credential}`}>
+        <Card key={`${entry.institution}-${entry.credential}`}>
           <h3>{entry.credential}</h3>
           <p>{entry.institution}</p>
           <p>{educationDates(entry)}</p>
           {entry.description && <p>{entry.description}</p>}
-        </article>
+        </Card>
       ))}
       <h2>Certifications</h2>
-      <ul>
-        {certifications.data.map((cert) => (
-          <li key={cert.name}>
-            {cert.name}, {cert.issuer}. Issued {formatMonthYear(cert.issuedOn)} 
-            {cert.expiresOn && `. Expires ${formatMonthYear(cert.expiresOn)}`}
-          </li>
-        ))}
-      </ul>
+      {certifications.data.map((cert) => (
+        <Card key={cert.name}>
+          <h3>{cert.name}</h3>
+          <p>{cert.issuer}</p>
+          <p>
+            Issued {formatMonthYear(cert.issuedOn)}
+            {cert.expiresOn && ` - Expires ${formatMonthYear(cert.expiresOn)}`}
+          </p>
+        </Card>
+      ))}
     </section>
   )
 }

@@ -1,5 +1,7 @@
 import { useApi } from '../api/useApi.ts'
 import type { Project } from '../api/types.ts'
+import Tags from '../components/Tags.tsx'
+import Card from '../components/Card.tsx'
 
 export default function ProjectsPage() {
   const projects = useApi<Project[]>('/api/projects')
@@ -19,15 +21,11 @@ export default function ProjectsPage() {
         <p></p>
       ) : (
         projects.data.map((project) => (
-          <article key={project.slug}>
+          <Card key={project.slug}>
             <h2>{project.title}</h2>
             <p>{project.summary}</p>
             {project.description && <p>{project.description}</p>}
-              <ul aria-label="Technologies">
-               {project.tags.map((tag) => (
-                <li key={tag}>{tag}</li>
-               ))}
-              </ul>
+            <Tags items={project.tags} label="Technologies" />
               {project.repoUrl && (
                 <p>
                   <a href={project.repoUrl} target="_blank" rel="noopener noreferer">
@@ -42,7 +40,7 @@ export default function ProjectsPage() {
                   </a>
                 </p>
               )}
-          </article>
+          </Card>
         ))
       )}
     </section>
