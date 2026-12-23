@@ -3,14 +3,26 @@
 # the project's .env file, so no password appears in this committed file.
 
 spring:
+
+  mail:
+    host: mail.richenterprises.net
+    port: 465
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.ssl.enable: true
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+      mail.smtp.writetimeout: 5000
+
   application:
     name: portfolio
-  
+
   # Load ../.env (the repo root, when the app runs from backend/) as a 
   # properties file. "optional:" means: skip it if missing, as in production.
   config:
    import: optional:file:../.env[.properties]
-  
+
   datasource:
     url: jdbc:postgresql://localhost:${POSTGRES_PORT}/${POSTGRES_DB}
     username: ${POSTGRES_USER}
@@ -29,7 +41,15 @@ spring:
       enabled: true
 
 management:
+  health:
+    mail:
+      enabled: false
   endpoints:
     web:
       exposure:
         include: health
+
+portfolio:
+  contact:
+    notify-to: ${CONTACT_NOTIFY_TO:}
+

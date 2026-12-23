@@ -14,8 +14,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class ContactController {
     private final ContactRepository repository;
 
-    public ContactController(ContactRepository repository) {
+    private final ContactNotifier notifier;
+
+    public ContactController(ContactRepository repository, ContactNotifier notifier) {
         this.repository = repository;
+        this.notifier = notifier;
     }
 
     @PostMapping
@@ -25,6 +28,7 @@ public class ContactController {
             return;
         }
         repository.save(request);
+        notifier.sendNotification(request);
     }
 }
 

@@ -1,9 +1,13 @@
 package net.richenterprises.portfolio.contact;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
@@ -11,6 +15,9 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.mail.SimpleMailMessage;
+import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 
 import net.richenterprises.portfolio.TestcontainersConfiguration;
@@ -20,9 +27,14 @@ import net.richenterprises.portfolio.TestcontainersConfiguration;
 * Test the contact form endpoint against a real PostgreSQL 18 container.
 */
 @Import(TestcontainersConfiguration.class)
-@SpringBootTest
+@SpringBootTest(properties = {
+    "spring.mail.username=site@example.com",
+    "portfolio.contact.notify-to=owner@example.com" })
 @AutoConfigureMockMvc
 class ContactControllerTests {
+
+    @MockitoBean
+    private JavaMailSender mailSender;
 
     @Autowired
     private MockMvcTester mvc;
@@ -48,6 +60,11 @@ class ContactControllerTests {
                 .query(String.class)
                 .single();
         assertThat(storedEmail).isEqualTo("ada@example.com");
+
+        ArgumentCaptor<SimpleMailMessage> sent = ArgumentCaptor.forClass(SimpleMailMessage.class);
+        verify(mailSender).send(sent.capture());
+        assertThat(sent.getValue().getTo()).containsExactly("owner@example.com");
+        assertThat(sent.getValue().getReplyTo()).isEqualTo("ada@example.com");
     }
 
     @Test
@@ -60,6 +77,7 @@ class ContactControllerTests {
                 .hasStatus(HttpStatus.BAD_REQUEST);
 
         assertThat(countMessages()).isZero();
+        verify(mailSender, never()).send(any(SimpleMailMessage.class));
     }
 
     @Test
@@ -74,6 +92,8 @@ class ContactControllerTests {
                 .hasStatus(HttpStatus.BAD_REQUEST);
 
         assertThat(countMessages()).isZero();
+        verify(mailSender, never()).send(any(SimpleMailMessage.class));
+
     }
 
     @Test
@@ -85,6 +105,8 @@ class ContactControllerTests {
                         """))
                 .hasStatus(HttpStatus.CREATED);
         assertThat(countMessages()).isZero();
+        verify(mailSender, never()).send(any(SimpleMailMessage.class));
+
     }
 
     private long countMessages() {
