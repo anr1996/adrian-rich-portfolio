@@ -33,7 +33,8 @@ header {
   text-decoration: none;
 }
 
-.link:hover {
+.link:hover,
+.brand:hover {
   color: var(--color-accent);
 }
 
