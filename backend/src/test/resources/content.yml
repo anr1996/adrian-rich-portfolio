@@ -1,0 +1,98 @@
+# Test content for the backend tests. It mirrors the values the tests
+# check from the original seed data. The real site content lives in
+# src/main/resources/content.yml.
+
+profile:
+  fullName: Adrian Rich
+  headline: Software engineer
+  location: Keizer, OR
+  bio: |
+    First test paragraph.
+
+    Second test paragraph.
+
+links:
+  - label: GitHub
+    url: https://github.com/anr1996
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/adrianrich1996/
+
+education:
+  - institution: Georgia Institute of Technology
+    credential: Master of Science in Computer Science (OMSCS)
+    status: ADMITTED
+    startDate: 2027-01-01
+  - institution: Western Governors University
+    credential: Bachelor of Science in Computer Science
+    status: COMPLETED
+    startDate: 2025-03-01
+    endDate: 2026-06-29
+
+certifications:
+  - name: AI Optimization Developer (micro-credential)
+    issuer: Western Governors University
+    issuedOn: 2026-05-11
+  - name: ITIL Foundation
+    issuer: AXELOS
+    issuedOn: 2026-02-09
+  - name: Java Developer (micro-credential)
+    issuer: Western Governors University
+    issuedOn: 2025-10-15
+  - name: Back-End Developer (micro-credential)
+    issuer: Western Governors University
+    issuedOn: 2025-10-09
+  - name: Linux Essentials
+    issuer: Linux Professional Institute (LPI)
+    issuedOn: 2025-09-20
+
+projects:
+  - slug: rich-social-cpp
+    title: Rich Social
+    summary: Test summary.
+    repoUrl: https://github.com/anr1996/rich-social-cpp
+    featured: true
+    published: true
+    tags: [C++, wxWidgets, PostgreSQL, Docker]
+  - slug: adrian-rich-portfolio
+    title: Portfolio Website
+    summary: Test summary.
+    featured: true
+    published: false
+    tags: [Java, Spring Boot, React, TypeScript, PostgreSQL, Docker]
+  - slug: xgboost-regression
+    title: XGBoost Regression Model
+    summary: Test summary.
+    published: true
+    tags: [Python, XGBoost, Machine Learning]
+
+experience:
+  - title: Sales Associate
+    organization: Michaels
+    startDate: 2025-10-01
+    description: |
+      First test bullet.
+      Second test bullet.
+  - title: Front Desk Consultant
+    organization: Prosper Athletic Club
+    startDate: 2023-06-01
+    endDate: 2025-06-01
+    description: |
+      Test bullet.
+  - title: Shift Supervisor
+    organization: Round Table Pizza
+    startDate: 2017-10-01
+    endDate: 2023-06-01
+    description: |
+      Test bullet.
+
+skills:
+  - category: Languages
+    names: [Java, Python, C++, C, TypeScript, JavaScript, SQL, HTML/CSS]
+  - category: Frameworks
+    names: [Spring Boot, React, wxWidgets]
+  - category: Databases
+    names: [PostgreSQL, MySQL]
+  - category: AI/ML
+    names: [XGBoost, Regression Modeling, Prompt Engineering]
+  - category: Tools
+    names: [Git, Docker, Linux, Maven]
