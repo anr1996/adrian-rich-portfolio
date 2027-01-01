@@ -1,0 +1,141 @@
+# Site content. Edit this file, then commit, push and redeploy.
+# The backend loads it into the database at startup.
+# List order is display order: the first item shows first.
+
+profile:
+  fullName: Adrian Rich
+  headline: "Software engineer | Full-stack Java, Spring Boot & React | Interested in AI-native engineering"
+  location: Keizer, OR
+  bio: |
+    I'm a Computer Science graduate from Western Governors University with hands-on experience in Java, Python, C++, and full-stack web development. I'm skilled in object-oriented design, data structures and algorithms, database management, and AI/ML fundamentals. I have a strong foundation in software engineering practices, including version control, testing, quality assurance, and Linux-based development environments. I have a proven leadership and customer service background with over six years in supervisory and client-facing roles. I have a strong interest in AI-native software engineering. I would like to learn to build production LLM applications: retrieval-augmented generation (RAG), agents that call tools, and evaluating model output.
+
+links:
+  - label: GitHub
+    url: https://github.com/anr1996
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/adrianrich1996/
+
+education:
+  - institution: Georgia Institute of Technology
+    credential: Master of Science in Computer Science (OMSCS)
+    status: ADMITTED
+    startDate: 2027-01-01
+    description: |
+      Online Master of Science in Computer Science, starting Spring 2027.
+  - institution: Western Governors University
+    credential: Bachelor of Science in Computer Science
+    status: COMPLETED
+    startDate: 2025-03-01
+    endDate: 2026-06-29
+    description: |
+      Relevant coursework: Data Structures and Algorithms I and II, Computer Architecture, Operating Systems, Software Engineering, Advanced Java, Back-End Programming, Advanced AI and ML, AI Optimization.
+
+certifications:
+  - name: AI Optimization Developer (micro-credential)
+    issuer: Western Governors University
+    issuedOn: 2026-05-11
+  - name: ITIL Foundation
+    issuer: AXELOS
+    issuedOn: 2026-02-09
+  - name: Java Developer (micro-credential)
+    issuer: Western Governors University
+    issuedOn: 2025-10-15
+  - name: Back-End Developer (micro-credential)
+    issuer: Western Governors University
+    issuedOn: 2025-10-09
+  - name: Linux Essentials
+    issuer: Linux Professional Institute (LPI)
+    issuedOn: 2025-09-20
+
+projects:
+  - slug: adrian-rich-portfolio
+    title: Full-Stack Portfolio Website
+    summary: |
+      Built a full-stack portfolio website with a Java and Spring Boot REST API, a React and TypeScript frontend, and a PostgreSQL database versioned with Flyway migrations.
+      Implemented a validated contact form with honeypot spam filtering and SMTP email notifications for new messages.
+      Wrote backend integration tests with JUnit and Testcontainers and frontend tests with Vitest, run automatically by a GitHub Actions CI pipeline on every pull request.
+      Ran PostgreSQL in Docker Compose and kept credentials out of source control with environment variables.
+    repoUrl: https://github.com/anr1996/adrian-rich-portfolio
+    featured: true
+    published: false
+    tags: [Java, Spring Boot, React, TypeScript, PostgreSQL, Docker]
+  - slug: rich-social-cpp
+    title: Rich Social
+    summary: |
+      Built a desktop social media application in C++20 with a wxWidgets GUI, supporting registration, login, profiles, posts, user search, following, and a feed of followed users' posts.
+      Secured passwords with Argon2id hashing and stored data in PostgreSQL running in Docker, accessed through a repository interface.
+    repoUrl: https://github.com/anr1996/rich-social-cpp
+    featured: true
+    published: true
+    tags: [C++, wxWidgets, PostgreSQL, Docker]
+  - slug: xgboost-regression
+    title: XGBoost Regression Model
+    summary: |
+      Built and trained an XGBoost regression model, achieving an R² score of ~0.965 on the DQN1 dataset.
+      Applied optimization techniques, regularization methods, and ensemble learning strategies to improve model performance.
+      Documented findings in a structured narrative report covering data preprocessing, model selection, evaluation, and results.
+      Maintained a clean GitLab commit history following professional version control practices.
+    published: true
+    tags: [Python, XGBoost, Machine Learning]
+
+experience:
+  - title: Sales Associate
+    organization: Michaels
+    startDate: 2025-10-01
+    description: |
+      Process high-volume cash and card transactions accurately, including returns and exchanges, requiring knowledge of policies and customer-first problem-solving.
+      Build lasting customer relationships with repeat clientele through knowledgeable product recommendations and cost-saving guidance, earning positive reviews on the Michaels website.
+      Maintain sales floor presentation and replenish inventory to planogram standards, ensuring a seamless shopping experience.
+  - title: Sales Associate
+    organization: Marshalls
+    startDate: 2025-06-01
+    endDate: 2025-10-01
+    description: |
+      Processed high-volume cash and card transactions accurately, including returns and exchanges requiring policy knowledge and customer-first problem solving.
+      Proactively engaged shoppers on the sales floor to help locate items and offer suggestions, contributing to a positive and attentive in-store experience.
+      Trusted with opening and closing responsibilities; maintained store readiness through merchandising, recovery, and inventory replenishment.
+  - title: Front Desk Consultant
+    organization: Prosper Athletic Club
+    startDate: 2023-06-01
+    endDate: 2025-06-01
+    description: |
+      Served as the primary point of contact for 500+ active members, managing onboarding, scheduling, account resolution, and collections outreach.
+      Handled confidential billing disputes, sensitive account adjustments, and member complaints, building trust and reducing churn through proactive follow-up.
+      Engaged prospective members in needs-based conversations to recommend membership tiers and personal training services; retained cost-conscious members by framing value against competitors and reinforcing personal health goals.
+      Collaborated across front desk, training, and management teams to streamline check-in workflows and maintain high member satisfaction ratings.
+  - title: Shift Supervisor
+    organization: Round Table Pizza
+    startDate: 2017-10-01
+    endDate: 2023-06-01
+    description: |
+      Led a team of 5–8 crew members per shift, delegating tasks, setting performance expectations, and maintaining food quality and service standards.
+      Owned end-to-end shift operations, including cash handling, security deposits, inventory counts, and customer conflict resolution over a 5+ year tenure.
+      De-escalated customer complaints with empathy and accountability, turning negative experiences into repeat business through solutions like refunds and complimentary offers.
+  - title: Wildland Firefighter
+    organization: Tom Ferry
+    startDate: 2018-05-01
+    endDate: 2018-08-01
+    description: |
+      Executed wildfire suppression operations in high-risk terrain, constructing fire lines and locating underground hotspots as part of a coordinated crew.
+  - title: Sales Associate
+    organization: Safeway
+    startDate: 2016-12-01
+    endDate: 2017-09-01
+    description: |
+      Independently managed deli station operations from open to close; cross-trained across multiple departments to fill coverage gaps and maintain service levels.
+
+skills:
+  - category: Languages
+    names: [Java, Python, C++, C, JavaScript, TypeScript, HTML/CSS, SQL]
+  - category: Frameworks & Tools
+    names: [Spring Boot, React, Docker, Git/GitLab, GitHub Actions, Flyway, VSCode, IntelliJ, Neovim, Linux CLI]
+  - category: Concepts
+    names: [OOP, Data Structures, Algorithms, REST APIs, MVC Architecture]
+  - category: Databases
+    names: [PostgreSQL, MySQL, Database Design, Normalization, ERD Modeling]
+  - category: AI / ML
+    names: [XGBoost, Regression Modeling, Optimization, Regularization, Ensemble Methods]
+  - category: Testing
+    names: [JUnit, Testcontainers, Vitest, Unit Testing, Integration Testing, Quality Assurance]
+  - category: Other
+    names: [Agile/SDLC, Prompt Engineering]
