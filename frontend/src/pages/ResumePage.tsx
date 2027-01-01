@@ -31,6 +31,11 @@ export default function ResumePage() {
   return (
     <section>
       <h1>Resume</h1>
+      <p>
+        <a href="/adrian-rich-resume.pdf" download>
+          Download resume (PDF)
+        </a>
+      </p>
       <h2>Experience</h2>
       {experience.data.map((job) => (
         <Card key={`${job.organization}-${job.title}-${job.startDate}`}>
